@@ -4,3 +4,93 @@
   padding: 2rem;
   text-align: center;
 }
+
+body {
+	height: 100dvh;
+	display: flex;
+	align-items: center;
+	justify-content: center;
+	font-family: Verdana, Geneva, Tahoma, sans-serif;
+	background-color: #432a43;
+}
+
+.App {
+	width: 100%;
+	height: auto;
+	max-width: 400px;
+	padding: 35px 25px;
+	background-color: rgb(153, 113, 151);
+	border-radius: 10px;
+}
+
+.form {
+	display: flex;
+	gap: 20px;
+	flex-direction: column;
+	height: 100%;
+	margin-bottom: 20px;
+}
+
+.formElement {
+	height: 60px;
+	border-radius: 5px;
+	border: none;
+	font-size: 16px;
+	padding: 0 15px;
+	outline: none;
+	background: #fff;
+	color: #000;
+	transition: all 0.2s ease;
+	&:focus {
+		background: #dccbdc;
+		color: #fff;
+	}
+}
+
+.coloredText {
+	height: 250px;
+	padding: 15px;
+	background: rgb(153, 113, 151);
+	border: 2px dashed rgba(220, 203, 220, 0.5) !important;
+	border-radius: 5px;
+	border: none;
+	font-size: 18px;
+	overflow-y: auto;
+	word-wrap: break-word;
+	color: #dccbdc
+}
+
+.btn {
+	cursor: pointer;
+	background: #fff;
+	color: #000;
+	transition: all 0.2s ease;
+	&:hover {
+		background: #dccbdc;
+		color: #fff;
+	}
+}
+
+.controls {
+	display: flex;
+	gap: 20px;
+	width: 100%;
+	align-items: center;
+	justify-content: center;
+}
+
+.controlBtn {
+	width: 100%;
+	height: 40px;
+	border-radius: 5px;
+	border: none;
+	outline: none;
+	background: #fff;
+	color: #000;
+	transition: all 0.2s ease;
+	&:hover {
+		background: #dccbdc;
+		color: #fff;
+		cursor: pointer;
+	}
+}
