@@ -16,21 +16,23 @@ function App() {
     };
 
     const onChangeType = (e) => {
-        
+        setActiveType((prevType) => e.target.value);
     }
 
     useEffect(() => {
         colorize(text);
-    }, [text])
+    }, [text, activeType])
 
     function colorize(text) {
         let result = text.split('');
-
         if(activeType === 'grey') {
             const outText = result.map(char => {
-                return `<span style="color:rgb(${randomColor(activeType)})">${char}</span>`
+
+                let color = `rgb(${randomColor(activeType)})`;
+                
+                return {'color': color, 'symbol': char};
             });
-            renderText(outText.join(''));
+            renderText(outText);
         } else {
             const outText = result.map(char => {
                 let color = `rgb(${randomColor(activeType)}, ${randomColor(activeType)}, ${randomColor(activeType)})`;
