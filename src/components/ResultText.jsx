@@ -1,7 +1,13 @@
 const ResultText = (props) => {
     return (
         <div className="coloredText">
-            {props.text || "Your colorized text might be here!"}
+            {props.text.map((char, index) => {
+                return (
+                    <span key={index} style={{ color: char.color }}>
+                        {char.symbol}
+                    </span>
+                );
+            })}
         </div>
     );
 };
