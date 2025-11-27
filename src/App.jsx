@@ -11,7 +11,7 @@ function App() {
     const [text, setText] = useState("");
     const [activeType, setActiveType] = useState("default");
     const [result, setResult] = useState([]);
-    const [isNotify, setIsNotify] = useState('');
+    const [isNotify, setIsNotify] = useState("");
 
     const onChangeHandler = (e) => {
         setText((prevText) => e.target.value);
@@ -48,13 +48,13 @@ function App() {
                 <button
                     className="controlBtn copyBtn"
                     type="button"
-                    onClick={() => copyText(result, setIsNotify, 'Записи скопированы!')}>
+                    onClick={() => copyText(result, setIsNotify, "Записи скопированы!")}>
                     Copy
                 </button>
                 <button
                     className="controlBtn clearBtn"
                     type="button"
-                    onClick={() => onClear('Записи очищены!')}>
+                    onClick={() => onClear("Записи очищены!")}>
                     Clear
                 </button>
             </div>
