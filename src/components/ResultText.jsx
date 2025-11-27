@@ -1,7 +1,7 @@
-const ResultText = (props) => {
+const ResultText = ({ text }) => {
     return (
         <div className="coloredText">
-            {props.text.map((char, index) => {
+            {text.map((char, index) => {
                 return (
                     <span key={index} style={{ color: char.color }}>
                         {char.symbol}

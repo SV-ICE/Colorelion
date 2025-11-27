@@ -1,4 +1,4 @@
-import { useEffect, useState } from "react";
+import { useEffect, useState, useMemo } from "react";
 import "./App.css";
 import MyInput from "./components/MyInput";
 import MySelect from "./components/MySelect";
@@ -10,15 +10,14 @@ import { copyText } from "./utils/copyText";
 function App() {
     const [text, setText] = useState("");
     const [activeType, setActiveType] = useState("default");
-    const [result, setResult] = useState([]);
     const [isNotify, setIsNotify] = useState("");
 
     const onChangeHandler = (e) => {
-        setText((prevText) => e.target.value);
+        setText(e.target.value);
     };
 
     const onChangeType = (e) => {
-        setActiveType((prevType) => e.target.value);
+        setActiveType(e.target.value);
     };
 
     const onClear = (text) => {
@@ -26,14 +25,17 @@ function App() {
         setIsNotify(text);
     };
 
-    useEffect(() => {
-        colorizeText(text, activeType, setResult);
+    const result = useMemo(() => {
+        return colorizeText(text, activeType);
     }, [text, activeType]);
 
     useEffect(() => {
-        setTimeout(() => {
-            setIsNotify(false);
-        }, 1000);
+        if (isNotify) {
+            const timer = setTimeout(() => {
+                setIsNotify("");
+            }, 1000);
+            return () => clearTimeout(timer);
+        }
     }, [isNotify]);
 
     return (
@@ -42,7 +44,7 @@ function App() {
             <form className="form">
                 <MyInput onChangeHandler={onChangeHandler} value={text} />
                 <MySelect textTypes={textTypes} onChangeType={onChangeType} />
-                <ResultText text={result.flat()} />
+                <ResultText text={result} />
             </form>
             <div className="controls">
                 <button

@@ -1,20 +1,5 @@
-export const colorizeText = (text, activeType, setResult) => {
-	function colorize(text) {
-		let result = text.split("");
-		const outText = result.map((char) => {
-			let color =
-				activeType === "grey"
-					? `rgb(${randomColor(activeType)})`
-					: `rgb(${randomColor(activeType)}, ${randomColor(
-						activeType
-					)}, ${randomColor(activeType)})`;
-			return { color: color, symbol: char };
-		});
-
-		setResult((prev) => {
-			return [outText];
-		});
-	}
+export const colorizeText = (text, activeType) => {
+	if (!text) return [];
 
 	function randomColor(type = "default") {
 		switch (type) {
@@ -30,5 +15,16 @@ export const colorizeText = (text, activeType, setResult) => {
 		}
 	}
 
-	colorize(text);
+	let result = text.split("");
+	const outText = result.map((char) => {
+		let color =
+			activeType === "grey"
+				? `rgb(${randomColor(activeType)})`
+				: `rgb(${randomColor(activeType)}, ${randomColor(
+					activeType
+				)}, ${randomColor(activeType)})`;
+		return { color: color, symbol: char };
+	});
+
+	return outText;
 }
