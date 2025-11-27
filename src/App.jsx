@@ -34,10 +34,7 @@ function App() {
                       )}, ${randomColor(activeType)})`;
             return { color: color, symbol: char };
         });
-        renderText(outText);
-    }
 
-    function renderText(text) {
         setResult((prev) => {
             return [text];
         });
