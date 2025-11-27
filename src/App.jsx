@@ -33,7 +33,7 @@ function App() {
             </form>
             <div className="controls">
                 <button className="controlBtn copyBtn" type="button" onClick={() => copyText(result)}>Copy</button>
-                <button className="controlBtn clearBtn" type="button">Clear</button>
+                <button className="controlBtn clearBtn" type="button" onClick={() => setText('')}>Clear</button>
             </div>
         </div>
     );

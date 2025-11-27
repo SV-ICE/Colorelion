@@ -5,6 +5,7 @@ const MyInput = (props) => {
             type="text"
             placeholder="Paste your text here"
             onChange={props.onChangeHandler}
+            value={props.value}
         />
     );
 };
