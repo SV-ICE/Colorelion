@@ -1,14 +1,14 @@
-export const copyText = (input) => {
-	const letters = input.flat();
-	const result = letters.map(char => {
+export const copyText = (result, setIsNotify, text) => {
+	const letters = result.flat();
+	const input = letters.map(char => {
 		return (
 			`<span style="color:${char.color}">${char.symbol}</span>`
 		);
 	});
 
-	navigator.clipboard.writeText(result.join(''))
+	navigator.clipboard.writeText(input.join(''))
 		.then(() => {
-			alert('Text has been copied!')
+			setIsNotify(text);
 		})
 		.catch(err => {
 			console.log('Error!');
