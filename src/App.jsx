@@ -1,11 +1,11 @@
 import { useEffect, useState } from "react";
 import "./App.css";
-import MyButton from "./components/MyButton";
 import MyInput from "./components/MyInput";
 import MySelect from "./components/MySelect";
 import ResultText from "./components/ResultText";
 import { textTypes } from "./data/colorisationTypes";
 import { colorizeText } from "./utils/coloriseText";
+import { copyText } from "./utils/copyText";
 
 function App() {
     const [text, setText] = useState("");
@@ -29,12 +29,11 @@ function App() {
             <form className="form">
                 <MyInput onChangeHandler={onChangeHandler} value={text} />
                 <MySelect textTypes={textTypes} onChangeType={onChangeType} />
-                <MyButton className="btn formElement" type="submit" text="Colorize" />
                 <ResultText text={result.flat()} />
             </form>
             <div className="controls">
-                <MyButton className="controlBtn copyBtn" type="button" text="Copy" />
-                <MyButton className="controlBtn clearBtn" type="button" text="Clear" />
+                <button className="controlBtn copyBtn" type="button" onClick={() => copyText(result)}>Copy</button>
+                <button className="controlBtn clearBtn" type="button">Clear</button>
             </div>
         </div>
     );
