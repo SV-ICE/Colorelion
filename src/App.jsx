@@ -5,6 +5,7 @@ import MyInput from "./components/MyInput";
 import MySelect from "./components/MySelect";
 import ResultText from "./components/ResultText";
 import { textTypes } from "./data/colorisationTypes";
+import { colorizeText } from "./utils/coloriseText";
 
 function App() {
     const [text, setText] = useState("");
@@ -20,39 +21,8 @@ function App() {
     };
 
     useEffect(() => {
-        colorize(text);
+        colorizeText(text, activeType, setResult);
     }, [text, activeType]);
-
-    function colorize(text) {
-        let result = text.split("");
-        const outText = result.map((char) => {
-            let color =
-                activeType === "grey"
-                    ? `rgb(${randomColor(activeType)})`
-                    : `rgb(${randomColor(activeType)}, ${randomColor(
-                          activeType
-                      )}, ${randomColor(activeType)})`;
-            return { color: color, symbol: char };
-        });
-        
-        setResult((prev) => {
-            return [outText];
-        });
-    }
-
-    function randomColor(type = "default") {
-        switch (type) {
-            case "pastel":
-                return Math.floor(Math.random() * 75) + 180;
-            case "neon":
-                return Math.floor(Math.random() * 100) + 155;
-            case "grey":
-                const tempColor = Math.floor(Math.random() * 255) + 1;
-                return `${tempColor}, ${tempColor}, ${tempColor}`;
-            default:
-                return Math.floor(Math.random() * 255) + 1;
-        }
-    }
 
     return (
         <div className="App">
